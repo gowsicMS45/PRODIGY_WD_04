@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Gowsic M S – Frontend Developer & Web Development Intern at Prodigy InfoTech. Building interactive, responsive, and visually engaging web applications." />
+    <meta name="keywords" content="Gowsic M S, Frontend Developer, Web Development, HTML, CSS, JavaScript, Portfolio" />
+    <meta name="author" content="Gowsic M S" />
+    <title>Gowsic M S | Frontend Developer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="loading">
+
+    <!-- ── Custom Cursor ── -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- ── Scroll Progress Bar ── -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ── Page Loader ── -->
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader-content">
+            <div class="loader-logo">GM</div>
+            <div class="loader-bar">
+                <div class="loader-fill" id="loaderFill"></div>
+            </div>
+            <p class="loader-text">Initializing Portfolio...</p>
+        </div>
+    </div>
+
+    <!-- ── Floating Background Shapes ── -->
+    <div class="bg-shapes" aria-hidden="true">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+    </div>
+
+    <!-- ── Particle Canvas ── -->
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+    <!-- ══════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════ -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" aria-label="Gowsic M S – Home">
+                <span class="logo-bracket">&lt;</span>GM<span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks" role="list">
+                <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#achievements" class="nav-link" data-section="achievements">Stats</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle Theme">
+                    <i class="bx bx-moon" id="themeIcon"></i>
+                </button>
+                <!-- Hamburger -->
+                <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════
+       HERO / HOME SECTION
+  ══════════════════════════════════════ -->
+    <section id="home" class="hero section" aria-label="Hero Introduction">
+        <div class="hero-content reveal-up">
+            <p class="hero-greeting">👋 Hello, I'm</p>
+            <h1 class="hero-name">
+                <span class="name-word">Gowsic</span>
+                <span class="name-word accent-text">M S</span>
+            </h1>
+            <p class="hero-title">
+                Frontend Developer &nbsp;|&nbsp; Web Development Intern
+                <span class="company-badge">@ Prodigy InfoTech</span>
+            </p>
+            <p class="hero-headline">
+                Building <span class="highlight">interactive</span>, <span class="highlight">responsive</span>, and
+                <span class="highlight">visually engaging</span> web applications using HTML, CSS, and JavaScript.
+            </p>
+            <div class="hero-typing-wrapper">
+                <span class="typing-label">Skilled in: </span>
+                <span class="typing-cursor-text" id="typingText"></span>
+                <span class="typing-cursor">|</span>
+            </div>
+            <p class="hero-summary">
+                A passionate frontend developer focused on crafting pixel-perfect UIs, browser-based game logic, and
+                immersive developer tools — all powered by vanilla web technologies.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary" id="viewProjectsBtn">
+                    <i class="bx bx-code-block"></i>
+                    <span>View Projects</span>
+                    <div class="btn-ripple"></div>
+                </a>
+                <a href="resume.pdf" class="btn btn-outline" id="downloadResumeBtn" download
+                    aria-label="Download Resume PDF">
+                    <i class="bx bx-download"></i>
+                    <span>Download Resume</span>
+                    <div class="btn-ripple"></div>
+                </a>
+            </div>
+
+            <div class="hero-social-strip">
+                <a href="https://github.com/gowsicMS45" target="_blank" rel="noopener noreferrer" class="social-pill"
+                    aria-label="GitHub Profile">
+                    <i class="bx bxl-github"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/gowsic-m-s-ngp-727a192ba" target="_blank" rel="noopener noreferrer"
+                    class="social-pill" aria-label="LinkedIn Profile">
+                    <i class="bx bxl-linkedin"></i> LinkedIn
+                </a>
+            </div>
+        </div>
+
+        <!-- Hero Illustration / Code Block -->
+        <div class="hero-visual reveal-right">
+            <div class="code-card">
+                <div class="code-card-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="code-title">gowsic.js</span>
+                </div>
+                <div class="code-card-body">
+                    <pre><code><span class="kw">const</span> <span class="var">developer</span> = {
+  <span class="prop">name</span>: <span class="str">"Gowsic M S"</span>,
+  <span class="prop">role</span>: <span class="str">"Frontend Developer"</span>,
+  <span class="prop">intern</span>: <span class="str">"Prodigy InfoTech"</span>,
+  <span class="prop">skills</span>: [
+    <span class="str">"HTML"</span>, <span class="str">"CSS"</span>,
+    <span class="str">"JavaScript"</span>,
+    <span class="str">"Responsive Design"</span>,
+    <span class="str">"DOM Manipulation"</span>
+  ],
+  <span class="prop">passion</span>: <span class="str">"Building amazing UIs"</span>,
+  <span class="prop">status</span>: <span class="str">"Open to opportunities"</span> <span class="cmt">✅</span>
+};</code></pre>
+                </div>
+            </div>
+            <div class="hero-orbit">
+                <div class="orbit-ring r1">
+                    <div class="orbit-icon"><i class="bx bxl-html5"></i></div>
+                </div>
+                <div class="orbit-ring r2">
+                    <div class="orbit-icon"><i class="bx bxl-css3"></i></div>
+                </div>
+                <div class="orbit-ring r3">
+                    <div class="orbit-icon"><i class="bx bxl-javascript"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator" aria-hidden="true">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+       ABOUT SECTION
+  ══════════════════════════════════════ -->
+    <section id="about" class="about section" aria-label="About Me">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="section-tag">Who am I?</p>
+                <h2 class="section-title">About <span class="accent-text">Me</span></h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="about-grid">
+                <!-- Left: Avatar & quick info -->
+                <div class="about-left reveal-left">
+                    <div class="avatar-wrapper">
+                        <div class="avatar-ring"></div>
+                        <div class="avatar-inner">
+                            <span class="avatar-initials">GM</span>
+                        </div>
+                        <div class="avatar-badge">
+                            <i class="bx bx-code-alt"></i>
+                            <span>Frontend Dev</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-stats">
+                        <div class="qs-item">
+                            <i class="bx bx-briefcase-alt-2"></i>
+                            <div>
+                                <span class="qs-label">Company</span>
+                                <span class="qs-value">Prodigy InfoTech</span>
+                            </div>
+                        </div>
+                        <div class="qs-item">
+                            <i class="bx bx-book-open"></i>
+                            <div>
+                                <span class="qs-label">Education</span>
+                                <span class="qs-value">B.Tech AI & DS</span>
+                            </div>
+                        </div>
+                        <div class="qs-item">
+                            <i class="bx bx-map-pin"></i>
+                            <div>
+                                <span class="qs-label">Focus</span>
+                                <span class="qs-value">Frontend Engineering</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Text + Timeline -->
+                <div class="about-right reveal-right">
+                    <p class="about-text">
+                        I'm <strong>Gowsic M S</strong>, a passionate frontend developer currently pursuing a
+                        <strong>B.Tech in Artificial Intelligence and Data Science</strong>. I thrive at the
+                        intersection
+                        of design and development, crafting interfaces that are not only beautiful but also functional
+                        and performant.
+                    </p>
+                    <p class="about-text">
+                        During my internship at <strong>Prodigy InfoTech</strong>, I built a range of interactive web
+                        applications — from responsive landing pages to AI-powered browser games — deepening my
+                        expertise in JavaScript, DOM manipulation, and creative UI engineering.
+                    </p>
+
+                    <div class="focus-chips">
+                        <span class="chip"><i class="bx bx-mobile-alt"></i> Responsive Design</span>
+                        <span class="chip"><i class="bx bx-code"></i> DOM Manipulation</span>
+                        <span class="chip"><i class="bx bx-game"></i> Browser Games</span>
+                        <span class="chip"><i class="bx bx-palette"></i> UI Engineering</span>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="timeline">
+                        <div class="timeline-item reveal-up" data-delay="0">
+                            <div class="tl-dot"><i class="bx bx-book-open"></i></div>
+                            <div class="tl-content">
+                                <h3>B.Tech in AI & Data Science</h3>
+                                <p>Currently pursuing my undergraduate degree with a strong focus on programming and
+                                    intelligent systems.</p>
+                                <span class="tl-year">2022 – Present</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item reveal-up" data-delay="150">
+                            <div class="tl-dot"><i class="bx bx-briefcase-alt-2"></i></div>
+                            <div class="tl-content">
+                                <h3>Web Development Intern – Prodigy InfoTech</h3>
+                                <p>Built and delivered 3+ interactive frontend projects including a responsive landing
+                                    page, an advanced stopwatch, and an AI-powered Tic-Tac-Toe game.</p>
+                                <span class="tl-year">2024</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item reveal-up" data-delay="300">
+                            <div class="tl-dot"><i class="bx bx-rocket"></i></div>
+                            <div class="tl-content">
+                                <h3>Project Portfolio Growth</h3>
+                                <p>Continued expanding my portfolio with browser-based tools, interactive UIs, and game
+                                    logic implementations.</p>
+                                <span class="tl-year">2024 – Present</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+       SKILLS SECTION
+  ══════════════════════════════════════ -->
+    <section id="skills" class="skills section" aria-label="Skills">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="section-tag">What I work with</p>
+                <h2 class="section-title">My <span class="accent-text">Skills</span></h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="skills-grid">
+
+                <!-- Frontend -->
+                <div class="skill-category reveal-up" data-delay="0">
+                    <div class="skill-cat-header">
+                        <i class="bx bx-layout"></i>
+                        <h3>Frontend</h3>
+                    </div>
+                    <div class="skill-bars">
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-label">
+                                <span>HTML5</span><span class="skill-pct">95%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-label">
+                                <span>CSS3</span><span class="skill-pct">90%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-label">
+                                <span>JavaScript</span><span class="skill-pct">85%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-width="85"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="skill-category reveal-up" data-delay="100">
+                    <div class="skill-cat-header">
+                        <i class="bx bx-wrench"></i>
+                        <h3>Tools</h3>
+                    </div>
+                    <div class="skill-chips-grid">
+                        <div class="skill-chip">
+                            <i class="bx bxl-git"></i>
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-chip">
+                            <i class="bx bxl-github"></i>
+                            <span>GitHub</span>
+                        </div>
+                        <div class="skill-chip">
+                            <i class="bx bx-code-block"></i>
+                            <span>VS Code</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Concepts -->
+                <div class="skill-category reveal-up" data-delay="200">
+                    <div class="skill-cat-header">
+                        <i class="bx bx-brain"></i>
+                        <h3>Concepts</h3>
+                    </div>
+                    <div class="skill-chips-grid">
+                        <div class="skill-chip">
+                            <i class="bx bx-mobile-alt"></i>
+                            <span>Responsive Design</span>
+                        </div>
+                        <div class="skill-chip">
+                            <i class="bx bx-code-curly"></i>
+                            <span>DOM Manipulation</span>
+                        </div>
+                        <div class="skill-chip">
+                            <i class="bx bx-data"></i>
+                            <span>LocalStorage</span>
+                        </div>
+                        <div class="skill-chip">
+                            <i class="bx bx-game"></i>
+                            <span>Game Logic</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+       PROJECTS SECTION
+  ══════════════════════════════════════ -->
+    <section id="projects" class="projects section" aria-label="Projects">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="section-tag">What I've built</p>
+                <h2 class="section-title">Featured <span class="accent-text">Projects</span></h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- Project 1: Responsive Landing Page -->
+                <article class="project-card reveal-up glass-card" data-delay="0" role="article">
+                    <div class="card-glow"></div>
+                    <div class="card-number">01</div>
+                    <div class="card-icon-wrap">
+                        <i class="bx bx-window-alt card-icon"></i>
+                    </div>
+                    <h3 class="card-title">Responsive Landing Page</h3>
+                    <p class="card-desc">
+                        A modern, responsive landing page featuring a scroll-aware sticky navbar, smooth section
+                        transitions, hero animations, and a fully adaptive layout for all device sizes.
+                    </p>
+                    <div class="card-features">
+                        <span class="feature-tag"><i class="bx bx-check"></i> Scroll-based Navbar</span>
+                        <span class="feature-tag"><i class="bx bx-check"></i> Responsive Layout</span>
+                        <span class="feature-tag"><i class="bx bx-check"></i> CSS Animations</span>
+                    </div>
+                    <div class="card-tech">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS3</span>
+                        <span class="tech-badge">JavaScript</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://gowsicms45.github.io/PRODIGY_WD_01/" target="_blank" rel="noopener noreferrer"
+                            class="btn-card btn-demo" aria-label="Live Demo – Responsive Landing Page">
+                            <i class="bx bx-link-external"></i> Live Demo
+                        </a>
+                        <a href="https://github.com/gowsicMS45/PRODIGY_WD_01" target="_blank" rel="noopener noreferrer"
+                            class="btn-card btn-github" aria-label="GitHub – Responsive Landing Page">
+                            <i class="bx bxl-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: Advanced Stopwatch -->
+                <article class="project-card reveal-up glass-card" data-delay="150" role="article">
+                    <div class="card-glow"></div>
+                    <div class="card-number">02</div>
+                    <div class="card-icon-wrap">
+                        <i class="bx bx-time-five card-icon"></i>
+                    </div>
+                    <h3 class="card-title">Advanced Stopwatch</h3>
+                    <p class="card-desc">
+                        A feature-rich, futuristic stopwatch with animated time visualization, lap tracking,
+                        per-lap delta times, and a data export feature for capturing your timing sessions.
+                    </p>
+                    <div class="card-features">
+                        <span class="feature-tag"><i class="bx bx-check"></i> Lap Tracking</span>
+                        <span class="feature-tag"><i class="bx bx-check"></i> Export Feature</span>
+                        <span class="feature-tag"><i class="bx bx-check"></i> Animated Visualization</span>
+                    </div>
+                    <div class="card-tech">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS3</span>
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">Canvas API</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://gowsicms45.github.io/PRODIGY_WD_02/" target="_blank" rel="noopener noreferrer"
+                            class="btn-card btn-demo" aria-label="Live Demo – Advanced Stopwatch">
+                            <i class="bx bx-link-external"></i> Live Demo
+                        </a>
+                        <a href="https://github.com/gowsicMS45/PRODIGY_WD_02" target="_blank" rel="noopener noreferrer"
+                            class="btn-card btn-github" aria-label="GitHub – Advanced Stopwatch">
+                            <i class="bx bxl-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3: Futuristic Tic-Tac-Toe -->
+                <article class="project-card reveal-up glass-card" data-delay="300" role="article">
+                    <div class="card-glow"></div>
+                    <div class="card-number">03</div>
+                    <div class="card-icon-wrap">
+                        <i class="bx bx-grid-alt card-icon"></i>
+                    </div>
+                    <h3 class="card-title">Futuristic Tic-Tac-Toe</h3>
+                    <p class="card-desc">
+                        A visually rich, AI-powered Tic-Tac-Toe experience with an unbeatable Minimax algorithm,
+                        animated neon UI, scoreboard tracking, detailed match history, and dynamic background themes.
+                    </p>
+                    <div class="card-features">
+                        <span class="feature-tag"><i class="bx bx-check"></i> AI (Minimax)</span>
+                        <span class="feature-tag"><i class="bx bx-check"></i> Scoreboard</span>
+                        <span class="feature-tag"><i class="bx bx-check"></i> Match History</span>
+                    </div>
+                    <div class="card-tech">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS3</span>
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">Minimax AI</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://gowsicms45.github.io/PRODIGY_WD_03/" target="_blank" rel="noopener noreferrer"
+                            class="btn-card btn-demo" aria-label="Live Demo – Futuristic Tic-Tac-Toe">
+                            <i class="bx bx-link-external"></i> Live Demo
+                        </a>
+                        <a href="https://github.com/gowsicMS45/PRODIGY_WD_03" target="_blank" rel="noopener noreferrer"
+                            class="btn-card btn-github" aria-label="GitHub – Futuristic Tic-Tac-Toe">
+                            <i class="bx bxl-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+       ACHIEVEMENTS / STATS SECTION
+  ══════════════════════════════════════ -->
+    <section id="achievements" class="achievements section" aria-label="Achievements and Stats">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="section-tag">By the numbers</p>
+                <h2 class="section-title">Achievements &amp; <span class="accent-text">Stats</span></h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card reveal-up glass-card" data-delay="0">
+                    <div class="stat-icon"><i class="bx bx-code-block"></i></div>
+                    <div class="stat-value" data-target="3" data-suffix="+">0</div>
+                    <div class="stat-label">Projects Completed</div>
+                    <div class="stat-bg-text">03</div>
+                </div>
+                <div class="stat-card reveal-up glass-card" data-delay="150">
+                    <div class="stat-icon"><i class="bx bx-briefcase-alt-2"></i></div>
+                    <div class="stat-value">Intern</div>
+                    <div class="stat-label">Web Development @ Prodigy InfoTech</div>
+                    <div class="stat-bg-text">📌</div>
+                </div>
+                <div class="stat-card reveal-up glass-card" data-delay="300">
+                    <div class="stat-icon"><i class="bx bx-star"></i></div>
+                    <div class="stat-value">100<span>%</span></div>
+                    <div class="stat-label">Frontend-Focused Developer</div>
+                    <div class="stat-bg-text">⭐</div>
+                </div>
+                <div class="stat-card reveal-up glass-card" data-delay="450">
+                    <div class="stat-icon"><i class="bx bx-time"></i></div>
+                    <div class="stat-value" data-target="500" data-suffix="+">0</div>
+                    <div class="stat-label">Hours of Coding Practice</div>
+                    <div class="stat-bg-text">⏱</div>
+                </div>
+            </div>
+
+            <!-- Tech radar -->
+            <div class="tech-radar reveal-up">
+                <h3>Technology Proficiency</h3>
+                <div class="radar-tags">
+                    <span class="rtag rtag-1">HTML5</span>
+                    <span class="rtag rtag-2">CSS3</span>
+                    <span class="rtag rtag-3">JavaScript</span>
+                    <span class="rtag rtag-2">Git & GitHub</span>
+                    <span class="rtag rtag-1">DOM APIs</span>
+                    <span class="rtag rtag-2">Canvas API</span>
+                    <span class="rtag rtag-3">LocalStorage</span>
+                    <span class="rtag rtag-2">Responsive Design</span>
+                    <span class="rtag rtag-1">Minimax AI</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+       CONTACT SECTION
+  ══════════════════════════════════════ -->
+    <section id="contact" class="contact section" aria-label="Contact">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="section-tag">Let's connect</p>
+                <h2 class="section-title">Get In <span class="accent-text">Touch</span></h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-info reveal-left">
+                    <h3 class="contact-heading">Ready to collaborate?</h3>
+                    <p class="contact-body">
+                        I'm always excited to discuss new projects, creative ideas, or opportunities to be part
+                        of something amazing. Whether you're looking for a frontend developer or just want to say hi —
+                        my inbox is always open!
+                    </p>
+
+                    <div class="contact-links">
+                        <a href="https://github.com/gowsicMS45" target="_blank" rel="noopener noreferrer"
+                            class="contact-link" id="githubLink" aria-label="GitHub Profile">
+                            <div class="cl-icon github-bg"><i class="bx bxl-github"></i></div>
+                            <div class="cl-text">
+                                <span class="cl-platform">GitHub</span>
+                                <span class="cl-handle">github.com/gowsicMS45</span>
+                            </div>
+                            <i class="bx bx-chevron-right cl-arrow"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/gowsic-m-s-ngp-727a192ba" target="_blank"
+                            rel="noopener noreferrer" class="contact-link" id="linkedinLink"
+                            aria-label="LinkedIn Profile">
+                            <div class="cl-icon linkedin-bg"><i class="bx bxl-linkedin"></i></div>
+                            <div class="cl-text">
+                                <span class="cl-platform">LinkedIn</span>
+                                <span class="cl-handle">linkedin.com/in/gowsic-m-s-ngp</span>
+                            </div>
+                            <i class="bx bx-chevron-right cl-arrow"></i>
+                        </a>
+                        <a href="mailto:ms.gowsic45@gmail.com" class="contact-link" id="emailLink"
+                            aria-label="Send Email">
+                            <div class="cl-icon email-bg"><i class="bx bx-envelope"></i></div>
+                            <div class="cl-text">
+                                <span class="cl-platform">Email</span>
+                                <span class="cl-handle">ms.gowsic45@gmail.com</span>
+                            </div>
+                            <i class="bx bx-chevron-right cl-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-wrap reveal-right">
+                    <form class="contact-form glass-card" id="contactForm" novalidate aria-label="Contact form">
+
+                        <!-- Web3Forms config (https://web3forms.com) -->
+                        <input type="hidden" name="access_key" id="w3fAccessKey"
+                            value="57ff1a7b-3d36-453d-bb68-e5e37c11018a" />
+                        <input type="hidden" name="subject" value="New message from Portfolio – Gowsic M S" />
+                        <input type="hidden" name="from_name" value="Portfolio Contact Form" />
+                        <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Name</label>
+                                <input type="text" id="contactName" name="name" placeholder="Your name"
+                                    autocomplete="name" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" name="email" placeholder="your@email.com"
+                                    autocomplete="email" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" name="subject" placeholder="What's this about?"
+                                required />
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" name="message" rows="5"
+                                placeholder="Tell me about your project or idea..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="sendMessageBtn">
+                            <i class="bx bx-send"></i>
+                            <span>Send Message</span>
+                            <div class="btn-ripple"></div>
+                        </button>
+                        <div class="form-status" id="formStatus" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-inner">
+                <a href="#home" class="footer-logo">
+                    <span class="logo-bracket">&lt;</span>GM<span class="logo-bracket">/&gt;</span>
+                </a>
+                <p class="footer-copy">
+                    Crafted with <span class="heart">❤</span> by <strong>Gowsic M S</strong> &copy; <span
+                        id="footerYear"></span>
+                </p>
+                <div class="footer-socials">
+                    <a href="https://github.com/gowsicMS45" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub">
+                        <i class="bx bxl-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/gowsic-m-s-ngp-727a192ba" target="_blank"
+                        rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="bx bxl-linkedin"></i>
+                    </a>
+                    <a href="mailto:ms.gowsic45@gmail.com" aria-label="Email">
+                        <i class="bx bx-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="bx bx-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
